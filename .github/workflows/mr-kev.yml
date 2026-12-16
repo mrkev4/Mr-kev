@@ -1,0 +1,11 @@
+{
+"name": "Fabriquer Mr Kev",
+"on": {"workflow_dispatch": {}},
+"jobs": {"apk": {"runs-on": "ubuntu-latest", "steps": [
+{"run": "git clone --depth 1 --recurse-submodules https://github.com/WireGuard/wireguard-android app"},
+{"uses": "actions/setup-java@v4", "with": {"distribution": "temurin", "java-version": "21"}},
+{"working-directory": "app", "run": "find ui/src -name strings.xml -exec sed -i -E 's|(<string name=\"app_name\"[^>]*>)[^<]*(</string>)|\\1Mr Kev\\2|' {} + && sed -i 's|applicationId = pkg|applicationId = \"com.mrkev.vpn\"|' ui/build.gradle.kts && grep -q '>Mr Kev<' ui/src/main/res/values/strings.xml && grep -q 'com.mrkev.vpn' ui/build.gradle.kts"},
+{"working-directory": "app", "run": "./gradlew assembleDebug"},
+{"uses": "actions/upload-artifact@v4", "with": {"name": "MrKev-APK", "path": "app/ui/build/outputs/apk/debug/*.apk"}}
+]}}
+}
