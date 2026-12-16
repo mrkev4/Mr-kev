@@ -5,6 +5,7 @@
 {"run": "git clone --depth 1 --recurse-submodules https://github.com/WireGuard/wireguard-android app"},
 {"uses": "actions/setup-java@v4", "with": {"distribution": "temurin", "java-version": "21"}},
 {"working-directory": "app", "run": "find ui/src -name strings.xml -exec sed -i -E 's|(<string name=\"app_name\"[^>]*>)[^<]*(</string>)|\\1Mr Kev\\2|' {} + && sed -i 's|applicationId = pkg|applicationId = \"com.mrkev.vpn\"|' ui/build.gradle.kts && grep -q '>Mr Kev<' ui/src/main/res/values/strings.xml && grep -q 'com.mrkev.vpn' ui/build.gradle.kts"},
+{"working-directory": "app", "run": "find ui/src/main/res -path '*values*' -name '*.xml' -exec sed -i -E 's/(<color name=\"[^\"]*[Pp]rimary(_color|Color)?\"[^>]*>)[^<]*/\\1#D32F2F/; s/(<color name=\"[^\"]*[Oo]n_?[Pp]rimary\"[^>]*>)[^<]*/\\1#FFFFFF/' {} + && find ui/src/main/java -type f -exec sed -i '/DynamicColors.applyToActivitiesIfAvailable/d' {} + && grep -rq '#D32F2F' ui/src/main/res"},
 {"working-directory": "app", "run": "./gradlew assembleDebug"},
 {"uses": "actions/upload-artifact@v4", "with": {"name": "MrKev-APK", "path": "app/ui/build/outputs/apk/debug/*.apk"}}
 ]}}
